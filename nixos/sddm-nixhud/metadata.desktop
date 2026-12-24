@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=NixHUD
+Description=Terminal HUD verde para NixOS
+Author=catombo
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=nixhud
+Theme-API=2.0
+QtVersion=6

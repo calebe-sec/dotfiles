@@ -1,0 +1,47 @@
+* {
+    font: "JetBrains Mono Nerd Font 10";
+
+    background: transparent;
+    background-alt: #1a1a1a;
+    foreground: #ffffff;
+
+    selected: #444444;
+    active: #888888;
+}
+
+window {
+    location: center;
+    width: 1000px;
+    background-color: #00000000;
+}
+
+mainbox {
+    children: [ listview ];
+}
+
+listview {
+    columns: 6;
+    lines: 3;
+    spacing: 15px;
+    padding: 20px;
+}
+
+element {
+    orientation: vertical;
+    padding: 5px;
+    background-color: transparent;
+}
+
+element selected {
+    background-color: #1AFFFFFF;
+    border: 2px;
+    border-color: #FFFFFFFF;
+}
+
+element-icon {
+    size: 140px;
+}
+
+element-text {
+    enabled: false;
+}

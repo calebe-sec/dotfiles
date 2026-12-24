@@ -1,0 +1,25 @@
+[config]
+
+[templates.waybar]
+input_path = "~/.config/matugen/templates/waybar.css"
+output_path = "~/.config/waybar/colors.css"
+
+[templates.hyprland]
+input_path = "~/.config/matugen/templates/hyprland.conf"
+output_path = "~/.config/hypr/colors.conf"
+
+[templates.wallpicker]
+input_path = "~/.config/matugen/templates/wallpicker.json"
+output_path = "~/.cache/wallpicker-colors.json"
+
+[templates.hyprlock]
+input_path = "~/.config/matugen/templates/hyprlock-colors.conf"
+output_path = "~/.config/hypr/hyprlock/colors.conf"
+
+[templates.lockstats]
+input_path = "~/.config/matugen/templates/lock-colors.sh"
+output_path = "~/.cache/lock-colors.sh"
+
+[templates.sddm]
+input_path = "~/.config/matugen/templates/sddm.conf"
+output_path = "/var/lib/nixhud/theme.conf.user"
