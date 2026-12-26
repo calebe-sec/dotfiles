@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 
 ShellRoot {
-    TopBar { onPower: Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/scripts/cyber-power.sh"]) }
+    TopBar { id: bar; onPower: Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/scripts/cyber-power.sh"]) }
     SidePanel {
         entries: Config.apps
         onPicked: (e) => Quickshell.execDetached(e.cmd)
@@ -17,6 +17,7 @@ ShellRoot {
     }
     Launcher { id: launcher }
     Clock {}
+    Island { barOpen: bar.open }
 
     // usado pelo atalho: qs -c galeria ipc call launcher toggle
     IpcHandler {

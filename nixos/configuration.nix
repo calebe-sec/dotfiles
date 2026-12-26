@@ -181,7 +181,7 @@ in
   # =========================
   waybar
   rofi
-  dunst
+  libnotify
   eww
   quickshell
 

@@ -2,7 +2,7 @@
 set -e
 cd ~/dotfiles-novo
 for d in hypr quickshell matugen kitty rofi scripts waybar nvim; do
-  mkdir -p "$d" && cp -r ~/.config/"$d"/. "$d"/
+  mkdir -p "$d" && tar -C ~/.config/"$d" --exclude=.git -cf - . | tar -C "$d" -xf -
 done
 mkdir -p nixos/sddm-nixhud
 cp /etc/nixos/configuration.nix nixos/
