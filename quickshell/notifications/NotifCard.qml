@@ -33,22 +33,7 @@ Item {
         width: parent.width; height: parent.height
         x: card.width + 40
 
-        Canvas {
-            anchors.fill: parent
-            property color line: card.tone
-            onLineChanged: requestPaint()
-            onWidthChanged: requestPaint()
-            onHeightChanged: requestPaint()
-            onPaint: {
-                var c = getContext("2d"), k = 18, w = width, h = height; c.reset()
-                c.beginPath()
-                c.moveTo(k, 1); c.lineTo(w - 1, 1); c.lineTo(w - 1, h - k)
-                c.lineTo(w - k, h - 1); c.lineTo(1, h - 1); c.lineTo(1, k); c.closePath()
-                c.fillStyle = "#f207060f"; c.fill()
-                c.strokeStyle = line; c.lineWidth = 2; c.stroke()
-            }
-        }
-        Rectangle { x: 18; y: -3; width: 70; height: 6; color: "#fcee0a" }
+        Rectangle { anchors.fill: parent; radius: 18; color: "#d90d0f16"; border.width: 1; border.color: card.urgency === 2 ? card.tone : "#24ffffff" }
 
         Image {
             id: pic
@@ -71,7 +56,7 @@ Item {
             spacing: 4
             Text {
                 width: parent.width
-                text: "// " + (card.app || "system").toUpperCase()
+                text: card.app || "sistema"
                 textFormat: Text.PlainText; elide: Text.ElideRight
                 color: card.second; font.family: card.mono; font.pixelSize: 11
             }
@@ -79,7 +64,7 @@ Item {
                 width: parent.width; height: head.implicitHeight
                 Text { x: -card.glitch; width: parent.width; visible: card.glitch !== 0; text: head.text; textFormat: Text.PlainText; elide: Text.ElideRight; color: card.second; font: head.font }
                 Text { x: card.glitch; width: parent.width; visible: card.glitch !== 0; text: head.text; textFormat: Text.PlainText; elide: Text.ElideRight; color: card.tone; font: head.font }
-                Text { id: head; width: parent.width; text: card.title; textFormat: Text.PlainText; elide: Text.ElideRight; color: "#eafcff"; font.family: card.mono; font.bold: true; font.pixelSize: 15 }
+                Text { id: head; width: parent.width; text: card.title; textFormat: Text.PlainText; elide: Text.ElideRight; color: "#eef0f8"; font.family: card.mono; font.bold: true; font.pixelSize: 15 }
             }
             Text {
                 width: parent.width
@@ -118,18 +103,18 @@ Item {
         paused: running && area.containsMouse
         onFinished: card.close(true)
     }
-    NumberAnimation { id: enter; target: slide; property: "x"; to: 0; duration: 450; easing.type: Easing.OutBack }
+    NumberAnimation { id: enter; target: slide; property: "x"; to: 0; duration: 450; easing.type: Easing.OutCubic }
     SequentialAnimation {
         id: leave
-        NumberAnimation { target: slide; property: "x"; to: card.width + 40; duration: 260; easing.type: Easing.InBack }
+        NumberAnimation { target: slide; property: "x"; to: card.width + 40; duration: 260; easing.type: Easing.InCubic }
         ScriptAction { script: card.closed(card.byTimeout) }
     }
     SequentialAnimation {
         id: burst
         PauseAnimation { duration: 250 }
-        PropertyAction { target: card; property: "glitch"; value: 6 }
+        PropertyAction { target: card; property: "glitch"; value: 0 }
         PauseAnimation { duration: 70 }
-        PropertyAction { target: card; property: "glitch"; value: -4 }
+        PropertyAction { target: card; property: "glitch"; value: 0 }
         PauseAnimation { duration: 60 }
         PropertyAction { target: card; property: "glitch"; value: 0 }
     }

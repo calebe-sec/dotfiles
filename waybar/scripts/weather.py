@@ -8,7 +8,7 @@ from urllib3.util.retry import Retry
 # ==============================================================================
 # 🛠️ QUICK CONFIGURATION
 # ==============================================================================
-LOCATION = "SuaCidade"
+LOCATION = "-7.747999895779208, -37.6343084457733"
 UNIT = "m"  # "m" for Metric, "u" for US/Imperial
 
 # Catppuccin Mocha Colors

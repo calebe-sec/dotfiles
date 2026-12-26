@@ -12,6 +12,7 @@ AMBER="#ffbe32"
 RED="#ff5555"
 # cores geradas pelo matugen (sobrescrevem as de cima)
 [[ -r "$HOME/.cache/lock-colors.sh" ]] && source "$HOME/.cache/lock-colors.sh"
+TEXT="#e6e8f0"
 LINE="────────────────────────────────────────"   # 40 colunas: fixa a largura do painel
 
 paint() { printf '<span foreground="%s">%s</span>' "$1" "$2"; }
@@ -20,7 +21,7 @@ paint() { printf '<span foreground="%s">%s</span>' "$1" "$2"; }
 level() {
     if   (( $1 >= $3 )); then echo "$RED"
     elif (( $1 >= $2 )); then echo "$AMBER"
-    else echo "$GREEN"
+    else echo "$TEXT"
     fi
 }
 
@@ -28,13 +29,13 @@ level() {
 meter() {
     local i filled=$(( ($2 * 20 + 50) / 100 )) on="" off=""
     for ((i = 0; i < 20; i++)); do
-        if ((i < filled)); then on+="█"; else off+="░"; fi
+        if ((i < filled)); then on+="━"; else off+="─"; fi
     done
     printf '%-6s%s%s %4s\n' "$1" "$(paint "$3" "$on")" "$(paint "$DIM" "$off")" "$2%"
 }
 
 row()     { printf '%-10s%s\n' "$1" "$2"; }
-section() { printf '\n%s\n' "$(paint "$GREEN" "▸ $1")"; }
+section() { printf '\n%s\n' "$(paint "$GREEN" "${1,,}")"; }
 
 cpu() {
     local u n s i w q sq st t1 i1 t2 i2 pct=0
@@ -113,7 +114,7 @@ battery() {
         # bateria: quanto MENOR, pior
         if   (( cap <= 15 )); then color=$RED
         elif (( cap <= 30 )); then color=$AMBER
-        else color=$GREEN
+        else color=$TEXT
         fi
         meter BAT "$cap" "$color"
         row "" "$(paint "$DIM" "$status")"
@@ -129,7 +130,7 @@ uptime_info() {
     row UPTIME "$(printf '%dd %02dh %02dm' $((s/86400)) $((s%86400/3600)) $((s%3600/60)))"
 }
 
-paint "$GREEN" "SYSTEM MONITOR // LIVE"; echo
+paint "$TEXT" "sistema"; echo
 paint "$DIM" "$LINE"; echo
 section "PROCESSOR"; cpu; cpu_temp
 section "MEMORY";     ram

@@ -52,81 +52,47 @@ Item {
     Component.onCompleted: { open = true; forceActiveFocus() }
 
     Rectangle {
-        anchors.fill: parent; color: "#05040b"
-        opacity: root.open ? 0.82 : 0
-        Behavior on opacity { NumberAnimation { duration: 220 } }
+        anchors.fill: parent; color: "#05060a"
+        opacity: root.open ? 0.6 : 0
+        Behavior on opacity { NumberAnimation { duration: 200 } }
     }
     MouseArea { anchors.fill: parent; onClicked: root.close() }
 
     Column {
         anchors.centerIn: parent
-        spacing: 34
-        scale: root.s * (root.open ? 1 : 0.85)
+        spacing: 24
+        scale: root.s
         opacity: root.open ? 1 : 0
-        Behavior on scale { NumberAnimation { duration: 400; easing.type: Easing.OutBack } }
-        Behavior on opacity { NumberAnimation { duration: 220 } }
-
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: "// SYSTEM_POWER //"
-            color: root.yellow; font.family: root.mono; font.bold: true; font.pixelSize: 26
-        }
+        Behavior on opacity { NumberAnimation { duration: 200 } }
 
         Row {
-            spacing: 18
-            height: 250
+            anchors.horizontalCenter: parent.horizontalCenter
+            spacing: 14
             Repeater {
                 model: root.actions
-                Item {
+                Rectangle {
                     id: card
                     required property int index
                     required property var modelData
                     readonly property bool sel: root.current === index
-                    readonly property color tone: modelData.id === "shutdown" ? root.bad : root.accent
-                    width: sel ? 220 : 150
-                    height: sel ? 250 : 210
-                    anchors.verticalCenter: parent.verticalCenter
-                    Behavior on width { NumberAnimation { duration: 280; easing.type: Easing.OutBack } }
-                    Behavior on height { NumberAnimation { duration: 280; easing.type: Easing.OutBack } }
-
-                    Canvas {
-                        anchors.fill: parent
-                        property color line: card.tone
-                        property bool filled: card.sel
-                        onLineChanged: requestPaint()
-                        onFilledChanged: requestPaint()
-                        onWidthChanged: requestPaint()
-                        onHeightChanged: requestPaint()
-                        onPaint: {
-                            var c = getContext("2d"), k = 30, w = width, h = height; c.reset()
-                            c.beginPath()
-                            c.moveTo(k, 1); c.lineTo(w - 1, 1); c.lineTo(w - 1, h - k)
-                            c.lineTo(w - k, h - 1); c.lineTo(1, h - 1); c.lineTo(1, k); c.closePath()
-                            c.fillStyle = filled ? line : "#e607060f"; c.fill()
-                            c.strokeStyle = line; c.lineWidth = 2; c.stroke()
-                        }
-                    }
-                    Rectangle { visible: card.sel; x: 30; y: -10; width: 90; height: 7; color: root.yellow }
+                    width: 112; height: 112; radius: 24
+                    color: sel ? "#e6161926" : "#b30d0f16"
+                    border.width: 1; border.color: sel ? root.accent : "#24ffffff"
+                    Behavior on color { ColorAnimation { duration: 150 } }
                     Column {
                         anchors.centerIn: parent
-                        spacing: 16
+                        spacing: 10
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: card.modelData.icon
-                            color: card.sel ? "#07060f" : card.tone
-                            font.family: root.mono; font.pixelSize: card.sel ? 76 : 48
+                            color: card.sel ? root.accent : "#eef0f8"
+                            font.family: root.mono; font.pixelSize: 32
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            text: card.modelData.name
-                            color: card.sel ? "#07060f" : "#eafcff"
-                            font.family: root.mono; font.bold: true; font.pixelSize: card.sel ? 24 : 16
-                        }
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            text: "[" + card.modelData.key + "]"
-                            color: card.sel ? "#07060f" : root.second
-                            font.family: root.mono; font.pixelSize: 13
+                            text: card.modelData.name.toLowerCase() + "  " + card.modelData.key.toLowerCase()
+                            color: "#99eef0f8"
+                            font.family: root.mono; font.pixelSize: 11
                         }
                     }
                     MouseArea {
@@ -139,13 +105,12 @@ Item {
                 }
             }
         }
-
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: root.armed >= 0 ? "> PRESS AGAIN TO CONFIRM: " + root.actions[root.armed].name
-                                  : "← → SELECT  //  ENTER CONFIRM  //  ESC CANCEL"
-            color: root.armed >= 0 ? root.yellow : "#99eafcff"
-            font.family: root.mono; font.pixelSize: 15
+            text: root.armed >= 0 ? "pressione de novo para confirmar: " + root.actions[root.armed].name.toLowerCase()
+                                  : "← →  escolher   ·   enter  confirmar   ·   esc  fechar"
+            color: root.armed >= 0 ? root.accent : "#99eef0f8"
+            font.family: root.mono; font.pixelSize: 13
         }
     }
 }

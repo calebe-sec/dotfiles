@@ -12,5 +12,5 @@ printf '%s' "$img" > "$cache"
 
 # gera as cores e recarrega a waybar
 install -m 644 "$img" /var/lib/nixhud/wallpaper
-matugen image "$img" -m dark && pkill -SIGUSR2 waybar
+matugen image "$img" -m dark && { pkill -SIGUSR1 -x '.?kitty.*' || true; }
 python3 "$HOME/.config/scripts/neon.py"

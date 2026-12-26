@@ -23,3 +23,7 @@ output_path = "~/.cache/lock-colors.sh"
 [templates.sddm]
 input_path = "~/.config/matugen/templates/sddm.conf"
 output_path = "/var/lib/nixhud/theme.conf.user"
+
+[templates.kitty]
+input_path = "~/.config/matugen/templates/kitty.conf"
+output_path = "~/.config/kitty/matugen.conf"

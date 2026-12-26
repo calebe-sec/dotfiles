@@ -220,6 +220,7 @@ in
   # 🔊 AUDIO / SYSTEM
   # =========================
   pavucontrol
+  networkmanagerapplet # nm-connection-editor (clique na rede)
   brightnessctl
 
   # =========================
