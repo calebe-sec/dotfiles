@@ -10,7 +10,7 @@ swww img "$img" --transition-type grow --transition-pos center \
     --transition-duration 1.2 --transition-fps 60
 printf '%s' "$img" > "$cache"
 
-# gera as cores e recarrega a waybar
+# gera as cores e recarrega o kitty
 install -m 644 "$img" /var/lib/nixhud/wallpaper
 matugen image "$img" -m dark && { pkill -SIGUSR1 -x '.?kitty.*' || true; }
 python3 "$HOME/.config/scripts/neon.py"

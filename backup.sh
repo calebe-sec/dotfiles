@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 cd ~/dotfiles-novo
-for d in hypr quickshell matugen kitty rofi scripts waybar nvim; do
+for d in hypr quickshell matugen kitty rofi scripts nvim; do
   mkdir -p "$d" && tar -C ~/.config/"$d" --exclude=.git -cf - . | tar -C "$d" -xf -
 done
 mkdir -p nixos/sddm-nixhud

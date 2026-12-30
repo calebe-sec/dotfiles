@@ -1,9 +1,5 @@
 [config]
 
-[templates.waybar]
-input_path = "~/.config/matugen/templates/waybar.css"
-output_path = "~/.config/waybar/colors.css"
-
 [templates.hyprland]
 input_path = "~/.config/matugen/templates/hyprland.conf"
 output_path = "~/.config/hypr/colors.conf"

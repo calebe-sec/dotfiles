@@ -179,7 +179,6 @@ in
   # =========================
   # 🪟 WAYLAND / HYPRLAND
   # =========================
-  waybar
   rofi
   libnotify
   eww
