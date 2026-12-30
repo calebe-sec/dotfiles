@@ -10,6 +10,8 @@ Item {
     readonly property real s: Math.min(width / 1366, height / 768)
     property int current: 0
     property int armed: -1
+    property string wallpaper: ""
+    property string leaving: ""     // "shutdown" ou "reboot" durante a animação
     property bool open: false
     signal run(string id)
     signal finished()
@@ -30,6 +32,7 @@ Item {
     function activate(i) {
         select(i)
         if (actions[i].confirm && armed !== i) { armed = i; return }
+        if (actions[i].id === "shutdown" || actions[i].id === "reboot") { leaving = actions[i].id; return }
         run(actions[i].id)
         close()
     }
@@ -37,6 +40,12 @@ Item {
 
     focus: true
     Keys.onPressed: (e) => {
+        // durante a animação só o ESC vale, e cancela
+        if (leaving !== "") {
+            if (e.key === Qt.Key_Escape) finished()
+            e.accepted = true
+            return
+        }
         if (e.key === Qt.Key_Left) select(current - 1)
         else if (e.key === Qt.Key_Right || e.key === Qt.Key_Tab) select(current + 1)
         else if (e.key === Qt.Key_Return || e.key === Qt.Key_Enter) activate(current)
@@ -113,4 +122,19 @@ Item {
             font.family: root.mono; font.pixelSize: 13
         }
     }
+
+    Loader {
+        anchors.fill: parent
+        active: root.leaving !== ""
+        sourceComponent: Component {
+            Farewell {
+                wallpaper: root.wallpaper
+                accent: root.accent
+                phrase: root.leaving === "reboot" ? "reabrindo em instantes" : "fim da exposição"
+                onDone: { root.run(root.leaving); giveUp.start() }
+            }
+        }
+    }
+    // se o sistema não desligar, fecha a tela preta sozinho
+    Timer { id: giveUp; interval: 8000; onTriggered: root.finished() }
 }

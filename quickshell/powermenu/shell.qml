@@ -15,6 +15,13 @@ ShellRoot {
         onLoaded: { try { shell.palette = JSON.parse(text()) } catch (e) {} }
     }
 
+    property string wallpaper: ""
+    FileView {
+        path: shell.home + "/.cache/current_wallpaper"
+        blockLoading: true; printErrors: false
+        onLoaded: shell.wallpaper = text().trim()
+    }
+
     PanelWindow {
         anchors { top: true; bottom: true; left: true; right: true }
         color: "transparent"
@@ -25,9 +32,12 @@ ShellRoot {
 
         PowerMenu {
             anchors.fill: parent
+            wallpaper: shell.wallpaper
             accent: shell.palette.primary || "#00f0ff"
             second: shell.palette.second || "#ff2a6d"
             onRun: (id) => {
+                // modo de teste: mostra a animação sem executar nada
+                if (Quickshell.env("GALERIA_TESTE")) { Qt.quit(); return }
                 const lock = "hyprlock -c '" + shell.home + "/.config/hypr/hyprlock/hyprlock.conf'"
                 const cmd = {
                     lock: lock,
