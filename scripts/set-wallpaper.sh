@@ -14,3 +14,5 @@ printf '%s' "$img" > "$cache"
 install -m 644 "$img" /var/lib/nixhud/wallpaper
 matugen image "$img" -m dark && { pkill -SIGUSR1 -x '.?kitty.*' || true; }
 python3 "$HOME/.config/scripts/neon.py"
+
+python3 "$HOME/.config/scripts/leds.py" &
