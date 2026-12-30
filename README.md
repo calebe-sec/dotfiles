@@ -22,7 +22,7 @@ Move the mouse to an edge of the screen:
 Open apps, or search a site with a prefix: `yt`, `g`, `gh`, `nix`, `cve`,
 `edb` or `thm`, followed by your search.
 
-![Search](screenshots/busca.png)
+![Search](screenshots/rofi.png)
 
 Apps and sites are listed in `quickshell/galeria/Config.qml`.
 
@@ -47,7 +47,7 @@ previews.
 
 ## Clipboard history (CTRL + SHIFT + V)
 
-![Clipboard](screenshots/rofi.png)
+![Clipboard](screenshots/busca.png)
 
 ## Lock screen (SUPER + S)
 
