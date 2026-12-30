@@ -266,6 +266,9 @@ in
   net-tools
   curl
   wget  
+  pdfid
+  pdf-parser
+  burpsuite
 
   # =========================
   # 🌐 VPN / PRIVACIDADE

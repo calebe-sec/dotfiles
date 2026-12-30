@@ -1,110 +1,102 @@
-# My NixOS + Hyprland Setup
+# My NixOS + Hyprland Setup: Galeria
 
-My setup runs on NixOS, a great Linux distribution, with Hyprland, which I
-customized with transitions between windows and workspaces. This repository
-has my most recent configurations.
+A minimal desktop where the wallpaper comes first. Widgets stay hidden until
+you need them, and their accent colors follow the current wallpaper.
 
-
-
-## Waybar
+Built with NixOS, Hyprland and Quickshell.
 
 ![Desktop](screenshots/desktop.png)
 
-My Waybar shows sound, CPU, GPU and RAM usage, the top apps with their PIDs,
-and storage usage. It also shows the local temperature (not very useful, but
-I added it because... yes). There is a drawer with links to sites I use, like
-Discord and GitHub, a calendar, and a Rofi icon (just for style, since I use
-the keyboard).
+## Hidden panels
 
-## SDDM: standby screen
+Move the mouse to an edge of the screen:
 
-![SDDM standby](screenshots/sddm-relogio.png)
+- **Left:** apps
+- **Right:** quick searches
+- **Top centre:** workspaces, clock, volume, network, VPN, CPU/RAM and power
 
-A clock screen with a random wallpaper from my collection (up to 40).
+![Panels](screenshots/paineis.png)
 
-## SDDM: login screen
+## Search (SUPER + M)
 
-![SDDM login](screenshots/sddm-login.png)
+Open apps, or search a site with a prefix: `yt`, `g`, `gh`, `nix`, `cve`,
+`edb` or `thm`, followed by your search.
 
-Press any key to go to the login screen. Options: F2 (session),
-F10 (suspend), F11 (reboot) and F12 (shutdown).
+![Search](screenshots/busca.png)
 
-## Hyprlock
+Apps and sites are listed in `quickshell/galeria/Config.qml`.
 
-![Hyprlock](screenshots/hyprlock.png)
+## Dynamic island
 
-My lock screen shows CPU, GPU and RAM usage, hostname, kernel version and
-uptime.
+One small pill for notifications, volume, track changes and screenshot
+previews.
+
+![Island](screenshots/ilha.png)
 
 ## Wallpaper carousel (SUPER + W)
 
 ![Wallpaper carousel](screenshots/carrosel-wallpapers.png)
 
-You can easily change wallpapers with a carousel, and the setup colors adapt
-to the one you choose, as you can see in the video.
-
-## Rofi (SUPER + M)
-
-![Rofi](screenshots/rofi.png)
-
-I use Rofi to search and open apps, like most people do.
-
 ## Music widget (SUPER + N)
 
 ![Music widget](screenshots/sound-bar.png)
-
-A music player with a Cava visualizer. It works with Spotify in the browser.
-
-## Volume control 
-
-![Volume](screenshots/volume-controller.png)
-
-A cyberpunk-style volume bar. I also use Pavucontrol. 
-- `super + =`   (+5) 
-- `super + -`   (-5)
-- `super + m`   (m)
-## Notifications
-
-![Notifications](screenshots/notifications.png)
-
-Animated notifications for apps like Discord and others, including a
-notification when the song changes.
 
 ## Power menu (SUPER + P)
 
 ![Power menu](screenshots/power-menu.png)
 
-Use the keyboard or mouse to lock, suspend, log out, reboot or shut down.
+## Clipboard history (CTRL + SHIFT + V)
+
+![Clipboard](screenshots/rofi.png)
+
+## Lock screen (SUPER + S)
+
+![Hyprlock](screenshots/hyprlock.png)
+
+## Login screen (SDDM)
+
+![SDDM standby](screenshots/sddm-relogio.png)
+
+![SDDM login](screenshots/sddm-login.png)
+
+## Screenshots
+
+- `Print`: select an area and save it to `~/Pictures`
+- `SHIFT + Print`: select an area and copy it
+- `CTRL + Print`: save the whole screen
+
+## Structure
+
+| Folder | Contents |
+| --- | --- |
+| `hypr/` | Hyprland, hyprlock and hypridle |
+| `quickshell/` | Widgets (`galeria`, `wallpicker`, `music`, `powermenu`) |
+| `scripts/` | Wallpaper, colors, music and power scripts |
+| `matugen/` | Color templates |
+| `kitty/`, `rofi/`, `nvim/` | Terminal, clipboard menu and editor |
+| `nixos/` | System configuration and SDDM theme |
 
 ## Installation
 
 > This is my personal setup, made for NixOS 25.11 with an AMD GPU.
 > Read the files before using them.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/dotfiles.git
-   cd dotfiles
-   ```
-2. Replace my username with yours:
-   ```bash
-   grep -rl catombo . --exclude-dir=.git | xargs sed -i "s/catombo/$USER/g"
-   ```
-3. Back up your files:
-   ```bash
-   cp -r ~/.config ~/config-backup
-   sudo cp /etc/nixos/configuration.nix /etc/nixos/configuration.nix.bak
-   ```
-4. Copy the configurations:
-   ```bash
-   cp -r hypr waybar quickshell matugen rofi scripts ~/.config/
-   sudo cp nixos/configuration.nix /etc/nixos/
-   sudo cp -r nixos/sddm-nixhud /etc/nixos/
-   ```
-   Keep your own `hardware-configuration.nix`.
-5. Rebuild:
-   ```bash
-   sudo nixos-rebuild switch
-   ```
-6. Put your images in `~/Pictures/Wallpapers`, reboot,
-   and press **SUPER + W** to choose one.
+```bash
+git clone https://github.com/calebe-sec/dotfiles.git
+cd dotfiles
+
+# replace my username with yours
+grep -rl catombo . --exclude-dir=.git | xargs sed -i "s/catombo/$USER/g"
+
+# back up your files
+cp -a ~/.config ~/config-backup
+sudo cp /etc/nixos/configuration.nix /etc/nixos/configuration.nix.bak
+
+# install (keep your own hardware-configuration.nix)
+cp -r hypr quickshell matugen kitty rofi scripts ~/.config/
+sudo cp nixos/configuration.nix /etc/nixos/
+sudo cp -r nixos/sddm-nixhud /etc/nixos/
+sudo nixos-rebuild switch
+```
+
+Put your images in `~/Pictures/Wallpapers`, reboot and press **SUPER + W**.

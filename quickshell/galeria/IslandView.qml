@@ -3,7 +3,7 @@ import QtQuick
 // Só o visual da ilha; os dados vêm do Island.qml
 Glass {
     id: view
-    property string mode: ""          // "notif", "volume" ou "music"
+    property string mode: ""          // "notif", "volume", "music" ou "shot"
     property string title: ""
     property string body: ""
     property string image: ""
@@ -17,9 +17,11 @@ Glass {
     signal previous()
     signal toggle()
     signal next()
+    signal openShot()
+    signal copyShot()
 
-    width: mode === "volume" ? 280 : mode === "music" ? 420 : 400
-    height: mode === "notif" ? Math.max(56, texts.implicitHeight + 22) : mode === "music" ? 60 : 40
+    width: mode === "volume" ? 280 : mode === "music" || mode === "shot" ? 420 : 400
+    height: mode === "notif" ? Math.max(56, texts.implicitHeight + 22) : mode === "music" ? 60 : mode === "shot" ? 74 : 40
     radius: Math.min(height / 2, 24)
     clip: true
     border.color: urgent && mode === "notif" ? "#ff8a95" : Theme.line
@@ -30,6 +32,7 @@ Glass {
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: (m) => {
+            if (view.mode === "shot") { view.openShot(); return }
             if (view.mode !== "notif") return
             if (m.button === Qt.LeftButton) view.activated()
             else view.dismissed()
@@ -40,20 +43,20 @@ Glass {
     Rectangle {
         visible: view.mode !== "volume"
         x: 10; anchors.verticalCenter: parent.verticalCenter
-        width: 38; height: 38; radius: 12; color: "#1affffff"; clip: true
+        width: view.mode === "shot" ? 96 : 38; height: view.mode === "shot" ? 54 : 38; radius: 12; color: "#1affffff"; clip: true
         Text {
             anchors.centerIn: parent; visible: pic.status !== Image.Ready
             text: String.fromCodePoint(view.mode === "music" ? 0xf001 : 0xf0f3)
             color: Theme.accent; font.family: Theme.font; font.pixelSize: 16
         }
-        Image { id: pic; anchors.fill: parent; source: view.image; sourceSize: Qt.size(76, 76); fillMode: Image.PreserveAspectCrop; asynchronous: true }
+        Image { id: pic; anchors.fill: parent; source: view.image; sourceSize.width: 192; cache: false; fillMode: Image.PreserveAspectCrop; asynchronous: true }
     }
 
     Column {
         id: texts
         visible: view.mode !== "volume"
-        x: 60; anchors.verticalCenter: parent.verticalCenter
-        width: view.width - x - (view.mode === "music" ? 116 : view.extra > 0 ? 48 : 18)
+        x: view.mode === "shot" ? 118 : 60; anchors.verticalCenter: parent.verticalCenter
+        width: view.width - x - (view.mode === "music" ? 116 : view.mode === "shot" ? 82 : view.extra > 0 ? 48 : 18)
         spacing: 2
         Text {
             width: parent.width; text: view.title; textFormat: Text.PlainText; elide: Text.ElideRight
@@ -78,6 +81,13 @@ Glass {
         IconButton { width: 34; height: 34; icon: 0xf048; onClicked: view.previous() }
         IconButton { width: 34; height: 34; icon: view.playing ? 0xf04c : 0xf04b; onClicked: view.toggle() }
         IconButton { width: 34; height: 34; icon: 0xf051; onClicked: view.next() }
+    }
+
+    Row {
+        visible: view.mode === "shot"
+        anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
+        IconButton { width: 34; height: 34; icon: 0xf06e; onClicked: view.openShot() }
+        IconButton { width: 34; height: 34; icon: 0xf0c5; onClicked: view.copyShot() }
     }
 
     Item {
